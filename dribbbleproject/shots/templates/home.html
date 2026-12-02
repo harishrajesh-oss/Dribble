@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dribbble Clone</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { background: #fff; color: #0d0c22; }
+
+        /* Navbar */
+        .navbar {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 16px 40px; border-bottom: 1px solid #eee;
+        }
+        .logo { font-size: 26px; font-weight: bold; color: #ea4c89; }
+        .nav-links { display: flex; gap: 24px; list-style: none; }
+        .nav-links a, .auth a { text-decoration: none; color: #0d0c22; font-weight: 500; }
+        .auth { display: flex; gap: 16px; align-items: center; }
+        .btn-signup { background: #0d0c22; color: #fff !important; padding: 10px 18px; border-radius: 20px; }
+
+        /* Hero */
+        .hero { text-align: center; padding: 70px 20px; background: #fdf2f7; }
+        .hero h1 { font-size: 42px; max-width: 700px; margin: 0 auto 12px; }
+        .hero p { color: #6e6d7a; margin-bottom: 24px; }
+        .search-bar { display: flex; justify-content: center; gap: 8px; }
+        .search-bar input { width: 350px; max-width: 70%; padding: 14px; border: 1px solid #ddd; border-radius: 30px; }
+        .search-bar button { padding: 14px 24px; border: none; background: #ea4c89; color: #fff; border-radius: 30px; cursor: pointer; }
+
+        /* Shots grid */
+        .shots-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px; padding: 50px 40px;
+        }
+        .shot-card img { width: 100%; border-radius: 12px; display: block; }
+        .shot-info { display: flex; justify-content: space-between; padding: 8px 4px; font-size: 14px; }
+        .designer { font-weight: 600; }
+
+        /* CTA */
+        .cta { text-align: center; padding: 60px 20px; background: #0d0c22; color: #fff; }
+        .cta h2 { margin-bottom: 20px; }
+        .btn-cta { background: #ea4c89; color: #fff; padding: 14px 28px; border-radius: 30px; text-decoration: none; }
+
+        /* Footer */
+        footer { text-align: center; padding: 20px; background: #f3f3f4; font-size: 14px; }
+
+        /* Responsive */
+        @media (max-width: 700px) {
+            .navbar { flex-direction: column; gap: 12px; }
+            .nav-links { flex-wrap: wrap; justify-content: center; }
+            .hero h1 { font-size: 28px; }
+            .shots-grid { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Step 4: Navigation bar -->
+    <nav class="navbar">
+        <div class="logo">dribbble</div>
+        <ul class="nav-links">
+            <li><a href="#">Inspiration</a></li>
+            <li><a href="#">Find Work</a></li>
+            <li><a href="#">Learn Design</a></li>
+            <li><a href="#">Go Pro</a></li>
+        </ul>
+        <div class="auth">
+            <a href="#">Sign In</a>
+            <a href="#" class="btn-signup">Sign Up</a>
+        </div>
+    </nav>
+
+    <!-- Step 5: Headline + search bar -->
+    <section class="hero">
+        <h1>Discover the world's top designers &amp; creatives</h1>
+        <p>Art, Design and Creative Services</p>
+        <form class="search-bar" onsubmit="return false;">
+            <input type="text" placeholder="Search for design...">
+            <button type="submit">Search</button>
+        </form>
+    </section>
+
+    <!-- Steps 6 & 7: Shot thumbnails in div containers -->
+    <section class="shots-grid">
+        {% for shot in shots %}
+        <div class="shot-card">
+            <img src="{{ shot.image }}" alt="Shot by {{ shot.designer }}">
+            <div class="shot-info">
+                <span class="designer">{{ shot.designer }}</span>
+                <span class="likes">❤ {{ shot.likes }}</span>
+            </div>
+        </div>
+        {% endfor %}
+    </section>
+
+    <!-- Step 8: Call to action -->
+    <section class="cta">
+        <h2>Find your next design inspiration</h2>
+        <a href="#" class="btn-cta">Join Dribbble</a>
+    </section>
+
+    <!-- Step 9: Footer (replace with YOUR name and register number) -->
+    <footer>
+        <p>Name: YOUR NAME &nbsp;|&nbsp; Register No: YOUR REGISTER NUMBER</p>
+    </footer>
+
+</body>
+</html>
